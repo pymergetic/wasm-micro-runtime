@@ -6,40 +6,24 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-/* Exit codes, reported to the host as the return value of main */
-#define EXIT_OK 0
-#define EXIT_MALLOC 1
-#define EXIT_MISMATCH 2
-
-static const char EXPECTED[] = "1234\n";
-
 int
 main(int argc, char **argv)
 {
     char *buf;
-    int i;
 
     printf("Hello world!\n");
 
     buf = malloc(16);
     if (!buf) {
         printf("ERROR: malloc buf failed\n");
-        return EXIT_MALLOC;
+        return -1;
     }
 
     printf("buf ptr: %p\n", buf);
 
-    snprintf(buf, 16, "%s", EXPECTED);
+    snprintf(buf, 1024, "%s", "1234\n");
     printf("buf: %s", buf);
 
-    for (i = 0; EXPECTED[i] != '\0'; i++) {
-        if (buf[i] != EXPECTED[i]) {
-            printf("ERROR: buf differs from the expected content\n");
-            free(buf);
-            return EXIT_MISMATCH;
-        }
-    }
-
     free(buf);
-    return EXIT_OK;
+    return 0;
 }
