@@ -5,10 +5,14 @@ cmake_minimum_required(VERSION 3.14)
 
 set (WAMR_BUILD_PLATFORM "zephyr")
 
-# Build as X86_32 by default, change to "AARCH64[sub]", "ARM[sub]", "THUMB[sub]", "MIPS" or "XTENSA"
-# if we want to support arm, thumb, mips or xtensa
+# Build as ARC on ARC boards; retain X86_32 as the default for the existing
+# user-mode configuration.
 if (NOT DEFINED WAMR_BUILD_TARGET)
-  set (WAMR_BUILD_TARGET "X86_32")
+  if (CONFIG_ARC)
+    set (WAMR_BUILD_TARGET "ARC")
+  else ()
+    set (WAMR_BUILD_TARGET "X86_32")
+  endif ()
 endif ()
 
 if (NOT DEFINED WAMR_BUILD_INTERP)
